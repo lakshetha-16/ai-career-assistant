@@ -1,99 +1,109 @@
-<!DOCTYPE html>
-<html lang="en">
+<!DOCTYPE html><html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI Career Assistant</title>
+    <title>AI Career Assistant</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-</head>
+</head><body><nav>
+    <div class="logo">🚀 AI Career Assistant</div><ul>
+    <li>Home</li>
+    <li>Features</li>
+    <li>About</li>
+    <li>Contact</li>
+</ul>
 
-<body>
+</nav><section class="hero"><div class="hero-box">
 
-<nav>
-    <div class="logo">🚀 AI Career Assistant</div>
+    <h1>Land Your Dream Job With AI</h1>
 
-    <ul>
-        <li>Home</li>
-        <li>Features</li>
-        <li>About</li>
-        <li>Contact</li>
-    </ul>
-</nav>
+    <p>
+        Upload your resume, discover skill gaps,
+        compare with job descriptions, get ATS scores,
+        AI-powered feedback and career guidance.
+    </p>
 
-<section class="hero">
+    <form action="/upload" method="POST" enctype="multipart/form-data">
 
-    <div class="hero-box">
+        <!-- Job Description Input -->
 
-        <h1>Land Your Dream Job With AI</h1>
+        <textarea
+            name="job_description"
+            rows="6"
+            placeholder="Paste Job Description Here (Optional)"
+            style="
+                width:100%;
+                padding:15px;
+                border:1px solid #ddd;
+                border-radius:12px;
+                margin-top:20px;
+                margin-bottom:20px;
+                resize:none;
+                font-size:14px;
+            "
+        ></textarea>
 
-        <p>
-            Upload your resume, discover skill gaps,
-            practice interviews and get personalized career guidance.
-        </p>
+        <!-- Resume Upload Card -->
 
-        <form action="/upload" method="POST" enctype="multipart/form-data">
+        <label for="resume" class="upload-card">
 
-            <label for="resume" class="upload-card">
-                <div class="upload-icon">📄</div>
-                <div class="upload-text">
-                    <h3>Upload Your Resume</h3>
-                    <p>Click to browse PDF file</p>
-                </div>
-            </label>
+            <div class="upload-icon">📄</div>
 
-            <input id="resume" type="file" name="resume" accept=".pdf" hidden>
+            <div class="upload-text">
+                <h3>Upload Your Resume</h3>
+                <p>Click to browse PDF file</p>
+            </div>
 
-            <button type="submit">Upload Resume</button>
+        </label>
 
-        </form>
+        <input
+            id="resume"
+            type="file"
+            name="resume"
+            accept=".pdf"
+            hidden
+            required
+        >
 
-    </div>
+        <button type="submit">
+            Analyze Resume
+        </button>
 
-</section>
+    </form>
 
-<section class="stats">
+</div>
 
-    <div class="stat">
-        <h2>500+</h2>
-        <p>Students Helped</p>
-    </div>
+</section><section class="stats"><div class="stat">
+    <h2>500+</h2>
+    <p>Students Helped</p>
+</div>
 
-    <div class="stat">
-        <h2>1200+</h2>
-        <p>Resumes Analyzed</p>
-    </div>
+<div class="stat">
+    <h2>1200+</h2>
+    <p>Resumes Analyzed</p>
+</div>
 
-    <div class="stat">
-        <h2>95%</h2>
-        <p>Accuracy</p>
-    </div>
+<div class="stat">
+    <h2>95%</h2>
+    <p>Accuracy</p>
+</div>
 
-</section>
+</section><section class="features"><div class="card">
+    <h3>📊 Resume Analysis</h3>
+    <p>AI-powered resume scoring and feedback.</p>
+</div>
 
-<section class="features">
+<div class="card">
+    <h3>🤖 AI Feedback</h3>
+    <p>Get strengths, weaknesses and improvement suggestions.</p>
+</div>
 
-    <div class="card">
-        <h3>Resume Analysis</h3>
-        <p>AI-powered resume scoring and feedback.</p>
-    </div>
+<div class="card">
+    <h3>🎯 Job Matching</h3>
+    <p>Match your resume with job descriptions instantly.</p>
+</div>
 
-    <div class="card">
-        <h3>Interview Practice</h3>
-        <p>Generate role-based interview questions instantly.</p>
-    </div>
-
-    <div class="card">
-        <h3>Career Roadmap</h3>
-        <p>Get personalized learning recommendations.</p>
-    </div>
-
-</section>
-
-<footer>
+</section><footer>
     <p>© 2026 AI Career Assistant</p>
-</footer>
-
-</body>
+</footer></body>
 </html>

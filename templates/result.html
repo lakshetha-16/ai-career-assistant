@@ -1,54 +1,138 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
+
 <head>
-    <title>Resume Analysis</title>
+    <meta charset="UTF-8">
+    <title>Resume Analysis Result</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='result.css') }}">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f5f7fb;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        h2 {
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #eef2ff;
+            padding: 6px 10px;
+            margin: 5px;
+            border-radius: 8px;
+            font-size: 13px;
+        }
+
+        .good { color: green; }
+        .bad { color: red; }
+    </style>
 </head>
+
 <body>
 
 <div class="container">
 
     <h1>📊 Resume Analysis Dashboard</h1>
 
-    <div class="score-card">
-        <h2>Resume Score</h2>
-        <div class="score">{{ score }}/100</div>
-    </div>
-
-    <div class="cards">
+    <!-- SCORES -->
+    <div class="grid">
 
         <div class="card">
-            <h3>✅ Skills Found</h3>
-            <ul>
-                {% for skill in skills %}
-                <li>{{ skill }}</li>
-                {% endfor %}
-            </ul>
+            <h2>📈 Resume Score</h2>
+            <h3>{{ score }}/100</h3>
         </div>
 
         <div class="card">
-            <h3>🎯 Recommended Roles</h3>
-            <ul>
-                {% for role in roles %}
-                <li>{{ role }}</li>
-                {% endfor %}
-            </ul>
+            <h2>🤖 ATS Score</h2>
+            <h3>{{ ats_score }}/100</h3>
         </div>
 
         <div class="card">
-            <h3>📈 Suggestions</h3>
-            <ul>
-                {% for item in suggestions %}
-                <li>{{ item }}</li>
-                {% endfor %}
-            </ul>
+            <h2>🎯 Job Match Score</h2>
+            <h3>{{ match_score }}%</h3>
         </div>
 
     </div>
 
-    <div class="resume-text">
-        <h3>📄 Extracted Resume Text</h3>
-        <pre>{{ text }}</pre>
+    <!-- SKILLS -->
+    <div class="card">
+        <h2>✅ Skills Found</h2>
+        {% for skill in skills %}
+            <span class="badge">{{ skill }}</span>
+        {% endfor %}
+    </div>
+
+    <!-- MATCHED SKILLS -->
+    <div class="card">
+        <h2 class="good">✔ Matched Skills (Resume vs Job Description)</h2>
+
+        {% if matched_skills %}
+            {% for skill in matched_skills %}
+                <span class="badge">{{ skill }}</span>
+            {% endfor %}
+        {% else %}
+            <p>No matching skills found.</p>
+        {% endif %}
+    </div>
+
+    <!-- MISSING SKILLS -->
+    <div class="card">
+        <h2 class="bad">✘ Missing Skills (From Job Description)</h2>
+
+        {% if missing_skills %}
+            {% for skill in missing_skills %}
+                <span class="badge">{{ skill }}</span>
+            {% endfor %}
+        {% else %}
+            <p>Great! No missing skills.</p>
+        {% endif %}
+    </div>
+
+    <!-- ROLES -->
+    <div class="card">
+        <h2>💼 Recommended Roles</h2>
+        {% for role in roles %}
+            <span class="badge">{{ role }}</span>
+        {% endfor %}
+    </div>
+
+    <!-- SUGGESTIONS -->
+    <div class="card">
+        <h2>📌 Suggestions</h2>
+        <ul>
+            {% for s in suggestions %}
+                <li>{{ s }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <!-- AI FEEDBACK -->
+    <div class="card">
+        <h2>🧠 AI Resume Feedback</h2>
+        <pre style="white-space: pre-wrap;">{{ ai_feedback }}</pre>
     </div>
 
 </div>

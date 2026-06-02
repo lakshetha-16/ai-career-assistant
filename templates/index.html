@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Career Assistant</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">🚀 AI Career Assistant</div>
+
+    <ul>
+        <li>Home</li>
+        <li>Features</li>
+        <li>About</li>
+        <li>Contact</li>
+    </ul>
+</nav>
+
+<section class="hero">
+
+    <div class="hero-box">
+
+        <h1>Land Your Dream Job With AI</h1>
+
+        <p>
+            Upload your resume, discover skill gaps,
+            practice interviews and get personalized career guidance.
+        </p>
+
+        <form action="/upload" method="POST" enctype="multipart/form-data">
+
+            <label for="resume" class="upload-card">
+                <div class="upload-icon">📄</div>
+                <div class="upload-text">
+                    <h3>Upload Your Resume</h3>
+                    <p>Click to browse PDF file</p>
+                </div>
+            </label>
+
+            <input id="resume" type="file" name="resume" accept=".pdf" hidden>
+
+            <button type="submit">Upload Resume</button>
+
+        </form>
+
+    </div>
+
+</section>
+
+<section class="stats">
+
+    <div class="stat">
+        <h2>500+</h2>
+        <p>Students Helped</p>
+    </div>
+
+    <div class="stat">
+        <h2>1200+</h2>
+        <p>Resumes Analyzed</p>
+    </div>
+
+    <div class="stat">
+        <h2>95%</h2>
+        <p>Accuracy</p>
+    </div>
+
+</section>
+
+<section class="features">
+
+    <div class="card">
+        <h3>Resume Analysis</h3>
+        <p>AI-powered resume scoring and feedback.</p>
+    </div>
+
+    <div class="card">
+        <h3>Interview Practice</h3>
+        <p>Generate role-based interview questions instantly.</p>
+    </div>
+
+    <div class="card">
+        <h3>Career Roadmap</h3>
+        <p>Get personalized learning recommendations.</p>
+    </div>
+
+</section>
+
+<footer>
+    <p>© 2026 AI Career Assistant</p>
+</footer>
+
+</body>
+</html>

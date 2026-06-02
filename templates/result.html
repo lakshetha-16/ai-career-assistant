@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Resume Analysis</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='result.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>📊 Resume Analysis Dashboard</h1>
+
+    <div class="score-card">
+        <h2>Resume Score</h2>
+        <div class="score">{{ score }}/100</div>
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>✅ Skills Found</h3>
+            <ul>
+                {% for skill in skills %}
+                <li>{{ skill }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <div class="card">
+            <h3>🎯 Recommended Roles</h3>
+            <ul>
+                {% for role in roles %}
+                <li>{{ role }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <div class="card">
+            <h3>📈 Suggestions</h3>
+            <ul>
+                {% for item in suggestions %}
+                <li>{{ item }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+
+    </div>
+
+    <div class="resume-text">
+        <h3>📄 Extracted Resume Text</h3>
+        <pre>{{ text }}</pre>
+    </div>
+
+</div>
+
+</body>
+</html>
